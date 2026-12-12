@@ -1,0 +1,14 @@
+# Virtual environment (installed packages - do not commit)
+.venv/
+venv/
+env/
+
+# Python cache (created automatically when Python runs your code)
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Sensitive environment variables (passwords, API keys, database URLs)
+.env
+.env.*
+!.env.example
