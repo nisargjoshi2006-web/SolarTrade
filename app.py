@@ -1,37 +1,49 @@
-"""SolarTrade - first Flask application.
-
-This file is the backend entry point. Running it starts a local web server
-that can answer the homepage and a simple health check.
-"""
-
+﻿import os
+from datetime import timedelta
+from dotenv import load_dotenv
 from flask import Flask, jsonify
 
-# Create the Flask application object. __name__ tells Flask where this file lives
-# so it can find related files (templates, static files) later.
+from routes.auth import auth_bp
+from routes.dashboard import dashboard_bp
+
+load_dotenv()
+
 app = Flask(__name__)
+
+# Session configuration
+app.secret_key = os.environ["SECRET_KEY"]
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(hours=2)
+
+# Register Blueprints
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
+
+app.register_blueprint(
+    dashboard_bp,
+    url_prefix="/api/dashboard"
+)
 
 
 @app.route("/")
 def home():
-    """Homepage. A browser visit to http://127.0.0.1:5000/ shows this text."""
     return "Welcome to SolarTrade"
 
 
 @app.route("/api/health")
 def health():
-    """Health check. Returns JSON so other programs can confirm the server is up."""
-    return jsonify(
-        {
-            "status": "ok",
-            "service": "SolarTrade",
-            "message": "Backend is running",
-        }
-    )
+
+    return jsonify({
+        "status": "ok",
+        "service": "SolarTrade",
+        "message": "Backend is running"
+    })
 
 
-# This block runs only when you start the file directly (python app.py).
-# It does not run if another file imports app.
 if __name__ == "__main__":
-    # debug=True reloads the server when you save this file and shows errors
-    # in the browser. Use it only while learning on your own computer.
-    app.run(debug=True)
+    app.run(
+        host="127.0.0.1",
+        port=5001,
+        debug=True
+    )
