@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | SolarTrade</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="/" class="logo">☀ SolarTrade</a>
+
+            <a href="/">Back to Home</a>
+
+        </nav>
+
+    </header>
+
+    <main class="auth-container">
+
+        <div class="auth-card register-card">
+
+            <h1>Create Account</h1>
+
+            <p class="auth-subtitle">
+                Join the renewable energy revolution
+            </p>
+
+            <form id="registerForm" method="POST">
+
+                <!-- FULL NAME -->
+
+                <div class="form-group">
+
+                    <label for="fullName">Full Name</label>
+
+                    <input type="text"
+                           id="fullName"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+
+                <!-- EMAIL ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+
+                <!-- PHONE NUMBER -->
+
+                <div class="form-group">
+
+                    <label for="phone">Phone Number</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter 10-digit phone number"
+                           pattern="[0-9]{10}"
+                           maxlength="10"
+                           autocomplete="tel-national"
+                           required>
+
+                </div>
+
+
+                <!-- ADDRESS -->
+
+                <div class="form-group">
+
+                    <label for="address">Address</label>
+
+                    <textarea id="address"
+                              name="address"
+                              placeholder="Enter your address"
+                              rows="3"
+                              autocomplete="street-address"
+                              required></textarea>
+
+                </div>
+
+
+                <!-- ACCOUNT TYPE -->
+
+                <fieldset class="form-group role-fieldset">
+
+                    <legend>Account Type</legend>
+
+                    <div class="role-grid">
+
+                        <label class="role-option">
+
+                            <input type="radio"
+                                   name="role"
+                                   value="prosumer"
+                                   checked>
+
+                            <div class="role-card">
+
+                                <span class="role-icon">☀️</span>
+
+                                <h3>Prosumer</h3>
+
+                                <p>Buy and sell solar energy</p>
+
+                            </div>
+
+                        </label>
+
+
+                        <label class="role-option">
+
+                            <input type="radio"
+                                   name="role"
+                                   value="consumer">
+
+                            <div class="role-card">
+
+                                <span class="role-icon">⚡</span>
+
+                                <h3>Consumer</h3>
+
+                                <p>Purchase renewable energy</p>
+
+                            </div>
+
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+
+                <!-- PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-container">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Create a password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                aria-label="Show password">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                    <small class="input-hint">
+                        Password must contain at least 8 characters.
+                    </small>
+                    <div class="password-strength">
+                        <div id="strengthBar"></div>
+                    </div>
+                    
+                    <small id="strengthText"></small>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirm_password"
+                           placeholder="Re-enter your password"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                </div>
+
+
+                <!-- REGISTRATION MESSAGE -->
+
+                <div id="registerMessage"
+                     class="form-message"
+                     role="status">
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        class="auth-button"
+                        id="registerButton">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <p class="auth-footer">
+
+                Already have an account?
+
+                <a href="/login">Login</a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+
+        <p>&copy; 2026 SolarTrade. All rights reserved.</p>
+
+        <p>Empowering a Greener Energy Future.</p>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+
+</body>
+
+</html>

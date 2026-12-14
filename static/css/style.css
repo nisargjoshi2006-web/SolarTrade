@@ -1,0 +1,788 @@
+/* =========================================
+   SOLARTRADE - GLOBAL STYLING
+========================================= */
+
+:root {
+    --background: #071c17;
+    --card-background: #102e24;
+    --primary: #22c55e;
+    --light-green: #4ade80;
+    --white: #ffffff;
+    --text-muted: #b8cec4;
+    --border: #285442;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--white);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+========================================= */
+
+header {
+    background-color: #102b23;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar {
+    max-width: 1400px;
+    margin: auto;
+    padding: 20px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--light-green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--light-green);
+}
+
+.nav-links li:last-child a {
+    background-color: var(--primary);
+    color: #052e16;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    min-height: 75vh;
+    padding: 100px 8%;
+    text-align: center;
+
+    background: radial-gradient(
+        ellipse at center,
+        #164e36,
+        #071c17 75%
+    );
+}
+
+.tagline {
+    color: var(--light-green);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--light-green);
+}
+
+.hero > p:not(.tagline) {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    font-size: 19px;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 14px 30px;
+    margin: 8px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #052e16;
+}
+
+.btn-primary:hover {
+    background-color: var(--light-green);
+    transform: translateY(-3px);
+}
+
+.btn-secondary {
+    border: 1px solid var(--light-green);
+    color: var(--light-green);
+}
+
+.btn-secondary:hover {
+    background-color: var(--light-green);
+    color: #052e16;
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.features {
+    padding: 80px 8%;
+    scroll-margin-top: 100px;
+}
+
+.features h2,
+.about h2 {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+.feature-card {
+    background-color: var(--card-background);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.feature-card h3 {
+    font-size: 22px;
+    color: var(--light-green);
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--light-green);
+    box-shadow: 0 10px 30px rgba(34, 197, 94, 0.15);
+}
+
+
+/* =========================================
+   ABOUT SECTION
+========================================= */
+
+.about {
+    padding: 80px 8%;
+    background-color: #0c261e;
+    text-align: center;
+    scroll-margin-top: 100px;
+}
+
+.about p {
+    max-width: 850px;
+    margin: 15px auto;
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    padding: 30px 5%;
+    text-align: center;
+    background-color: #04110d;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 70px 5%;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features,
+    .about {
+        padding: 50px 5%;
+    }
+
+    .features h2,
+    .about h2 {
+        font-size: 28px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        display: block;
+        max-width: 250px;
+        margin: 12px auto;
+    }
+}
+/* =========================================
+   SCROLL TO TOP BUTTON
+========================================= */
+
+#scrollTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+
+    width: 50px;
+    height: 50px;
+
+    background-color: var(--primary);
+    color: #052e16;
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: all 0.3s ease;
+    z-index: 1000;
+}
+
+#scrollTopBtn.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+#scrollTopBtn:hover {
+    background-color: var(--light-green);
+    transform: translateY(-5px);
+}
+
+
+/* =========================================
+   FEATURE CARD ANIMATIONS
+========================================= */
+
+.animate-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease,
+                transform 0.6s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.animate-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.animate-card.show:hover {
+    transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+/* =========================================
+   AUTHENTICATION PAGES
+========================================= */
+
+.auth-container {
+    min-height: 80vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 50px 20px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #164e36,
+        #071c17 75%
+    );
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+
+    background-color: var(--card-background);
+
+    padding: 40px;
+
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.auth-card h1 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+
+/* FORM STYLING */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+
+    padding: 14px;
+
+    background-color: var(--background);
+    color: var(--white);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 16px;
+
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: 2px solid var(--light-green);
+    border-color: var(--light-green);
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* PASSWORD VISIBILITY */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 75px;
+}
+
+#togglePassword {
+    position: absolute;
+
+    right: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: none;
+    border: none;
+
+    color: var(--light-green);
+
+    cursor: pointer;
+}
+
+
+/* LOGIN BUTTON */
+
+.auth-button {
+    width: 100%;
+    padding: 15px;
+
+    background-color: var(--primary);
+    color: #052e16;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s;
+}
+
+.auth-button:hover {
+    background-color: var(--light-green);
+}
+
+.auth-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* FORM MESSAGES */
+
+.form-message {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.form-message.error {
+    color: #f87171;
+}
+
+.form-message.success {
+    color: var(--light-green);
+}
+
+
+/* AUTHENTICATION FOOTER */
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: var(--text-muted);
+}
+
+.auth-footer a {
+    color: var(--light-green);
+    font-weight: bold;
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-card h1 {
+        font-size: 26px;
+    }
+
+}
+/* =========================================
+   SOLARTRADE - REGISTRATION PAGE FIX
+========================================= */
+
+.auth-card.register-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 40px;
+}
+
+/* ADDRESS FIELD */
+
+.register-card textarea {
+    display: block;
+    width: 100%;
+    min-height: 100px;
+    padding: 14px;
+
+    background-color: #071c17;
+    color: #ffffff;
+
+    border: 1px solid #285442;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 16px;
+    resize: vertical;
+}
+
+.register-card textarea::placeholder {
+    color: #94a3b8;
+}
+
+.register-card textarea:focus {
+    outline: 2px solid #4ade80;
+    border-color: #4ade80;
+}
+
+/* ACCOUNT TYPE FIELDSET */
+
+.register-card .role-fieldset {
+    border: none;
+    padding: 0;
+    margin-bottom: 25px;
+    min-width: 0;
+}
+
+.register-card .role-fieldset legend {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+/* ACCOUNT TYPE GRID */
+
+.register-card .role-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.register-card .role-option {
+    display: block;
+    position: relative;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* HIDE DEFAULT RADIO BUTTON */
+
+.register-card .role-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* ACCOUNT CARDS */
+
+.register-card .role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 170px;
+    height: 100%;
+    padding: 20px 12px;
+
+    background-color: #071c17;
+
+    border: 2px solid #285442;
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+.register-card .role-icon {
+    display: block;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.register-card .role-card h3 {
+    font-size: 20px;
+    color: #4ade80;
+    margin-bottom: 8px;
+}
+
+.register-card .role-card p {
+    font-size: 14px;
+    font-weight: normal;
+    color: #b8cec4;
+    line-height: 1.5;
+}
+
+/* SELECTED ACCOUNT CARD */
+
+.register-card .role-option input:checked + .role-card {
+    background-color: #164e36;
+    border-color: #22c55e;
+
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.15);
+}
+
+/* HOVER EFFECT */
+
+.register-card .role-card:hover {
+    border-color: #4ade80;
+    transform: translateY(-3px);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.register-card .role-option input:focus-visible + .role-card {
+    outline: 2px solid #4ade80;
+    outline-offset: 4px;
+}
+
+/* PASSWORD HINT */
+
+.register-card .input-hint {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .auth-card.register-card {
+        padding: 25px;
+    }
+
+    .register-card .role-card {
+        min-height: 150px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .register-card .role-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* PASSWORD STRENGTH INDICATOR */
+
+.password-strength {
+    width: 100%;
+    height: 6px;
+    background-color: #285442;
+    border-radius: 10px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+#strengthBar {
+    width: 0;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+#strengthText {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.strength-weak {
+    color: #ef4444;
+}
+
+.strength-medium {
+    color: #f59e0b;
+}
+
+.strength-strong {
+    color: #22c55e;
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SolarTrade</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <a href="/" class="sidebar-logo">
+                ☀ SolarTrade
+            </a>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#overview" class="nav-link active">
+                    <span>🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="#smart-meter" class="nav-link">
+                    <span>📊</span>
+                    Smart Meter
+                </a>
+
+                <a href="#energy-trading" class="nav-link">
+                    <span>⚡</span>
+                    Energy Trading
+                </a>
+
+                <a href="#wallet" class="nav-link">
+                    <span>💳</span>
+                    My Wallet
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <span>🔄</span>
+                    Transactions
+                </a>
+
+                <a href="#carbon-credits" class="nav-link">
+                    <span>🌱</span>
+                    Carbon Credits
+                </a>
+
+                <p class="menu-heading">INTELLIGENCE</p>
+
+                <a href="#forecasting" class="nav-link">
+                    <span>🤖</span>
+                    AI Forecasting
+                </a>
+
+                <a href="#anomaly-detection" class="nav-link">
+                    <span>🔍</span>
+                    Anomaly Detection
+                </a>
+
+                <a href="#appliance-scheduling" class="nav-link">
+                    <span>⏰</span>
+                    Appliance Scheduling
+                </a>
+
+                <a href="#weather" class="nav-link">
+                    <span>🌤️</span>
+                    Weather Insights
+                </a>
+
+                <p class="menu-heading">ACCOUNT</p>
+
+                <a href="#complaints" class="nav-link">
+                    <span>💬</span>
+                    Complaints
+                </a>
+
+                <a href="#settings" class="nav-link">
+                    <span>⚙️</span>
+                    Settings
+                </a>
+
+                <button id="logoutButton" class="logout-button">
+                    🚪 Logout
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN DASHBOARD -->
+
+        <main class="main-content" id="overview">
+
+            <!-- TOP NAVIGATION -->
+
+            <header class="dashboard-header">
+
+                <div class="header-left">
+
+                    <button id="menuToggle"
+                            aria-label="Toggle navigation">
+                        ☰
+                    </button>
+
+                    <div>
+
+                        <h2>Dashboard</h2>
+
+                        <p id="currentDate">
+                            Loading date...
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="header-right">
+
+                    <button class="notification-button"
+                            aria-label="Notifications">
+                        🔔
+                    </button>
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar" id="userAvatar">
+                            U
+                        </div>
+
+                        <div>
+
+                            <h4 id="profileName">Loading...</h4>
+
+                            <p id="profileRole">Loading...</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- WELCOME SECTION -->
+
+            <section class="welcome-section">
+
+                <div>
+
+                    <p class="welcome-label">
+                        YOUR ENERGY. YOUR FUTURE.
+                    </p>
+
+                    <h1 id="welcomeName">
+                        Welcome to SolarTrade!
+                    </h1>
+
+                    <p>
+                        Monitor, manage and trade your renewable
+                        energy from one intelligent platform.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    ☀️
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS CARDS -->
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">☀️</div>
+
+                    <p>Solar Generation</p>
+
+                    <h2 id="energyGenerated">-- kWh</h2>
+
+                    <small>Total energy generated</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">⚡</div>
+
+                    <p>Energy Consumption</p>
+
+                    <h2 id="energyConsumed">-- kWh</h2>
+
+                    <small>Total energy consumed</small>
+
+                </article>
+
+
+                <article class="stat-card" id="wallet">
+
+                    <div class="stat-icon">💳</div>
+
+                    <p>Wallet Balance</p>
+
+                    <h2 id="walletBalance">₹ --</h2>
+
+                    <small>Available virtual balance</small>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon">🌱</div>
+
+                    <p>Carbon Savings</p>
+
+                    <h2 id="carbonSavings">-- kg</h2>
+
+                    <small>Estimated CO₂ emissions avoided</small>
+
+                </article>
+
+            </section>
+
+
+            <!-- ENERGY CHART AND ACCOUNT INFORMATION -->
+
+            <section class="dashboard-grid">
+
+                <article class="dashboard-panel">
+
+                    <div class="panel-header">
+
+                        <h2>Energy Overview</h2>
+
+                        <select id="chartPeriod"
+                                aria-label="Chart period">
+
+                            <option value="today">Today</option>
+
+                            <option value="week">This Week</option>
+
+                            <option value="month">This Month</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="energyChart"></canvas>
+
+                    </div>
+
+                    <p class="empty-message">
+                        Energy readings will appear here
+                        after smart meter integration.
+                    </p>
+
+                </article>
+
+
+                <!-- ACCOUNT DETAILS -->
+
+                <article class="dashboard-panel">
+
+                    <h2>Account Overview</h2>
+
+                    <div class="account-details">
+
+                        <div class="detail-row">
+
+                            <span>User ID</span>
+
+                            <strong id="accountId">--</strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Full Name</span>
+
+                            <strong id="accountName">--</strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Email</span>
+
+                            <strong id="accountEmail">--</strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Account Type</span>
+
+                            <strong id="accountRole">--</strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Account Status</span>
+
+                            <strong id="accountStatus">--</strong>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>Location</span>
+
+                            <strong id="accountAddress">--</strong>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- RECENT TRANSACTIONS -->
+
+            <section class="dashboard-panel" id="transactions">
+
+                <div class="panel-header">
+
+                    <h2>Recent Transactions</h2>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Transaction ID</th>
+
+                                <th>Type</th>
+
+                                <th>Energy (kWh)</th>
+
+                                <th>Amount</th>
+
+                                <th>Date</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="transactionTable">
+
+                            <tr>
+
+                                <td colspan="6"
+                                    class="empty-message">
+
+                                    No transactions available yet.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="dashboard-footer">
+
+                <p>
+                    &copy; 2026 SolarTrade.
+                    Empowering a Greener Energy Future.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}">
+    </script>
+
+</body>
+
+</html>
